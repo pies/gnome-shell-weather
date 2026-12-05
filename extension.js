@@ -157,6 +157,21 @@ class Indicator {
     }
 
     destroy() {
+        this._icon.destroy();
+        this._icon = null;
+        this._temp.destroy();
+        this._temp = null;
+        this._bigIcon.destroy();
+        this._bigIcon = null;
+        this._place.destroy();
+        this._place = null;
+        this._now.destroy();
+        this._now = null;
+        this._days.destroy();
+        this._days = null;
+        this._status.destroy();
+        this._status = null;
+        // Last: it destroys whatever else is inside it, its menu's too.
         this.button.destroy();
         this.button = null;
         this.menu = null;
