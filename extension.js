@@ -4,7 +4,6 @@
 
 import GLib from 'gi://GLib';
 import Gio from 'gi://Gio';
-import GObject from 'gi://GObject';
 import St from 'gi://St';
 import Clutter from 'gi://Clutter';
 
@@ -34,16 +33,18 @@ function label(text, styleClass, props = {}) {
     return new St.Label({text, style_class: styleClass, y_align: Clutter.ActorAlign.CENTER, opacity, ...props});
 }
 
-const Indicator = GObject.registerClass({GTypeName: 'NinozaurWeatherIndicator'},
-class Indicator extends PanelMenu.Button {
-    _init(extension) {
-        super._init(0.0, 'Clever Weather');
+// The top-bar button and its menu. A plain panel button rather than a subclass: a GObject class can
+// be registered only once per shell session, which would stop the extension loading a second time.
+class Indicator {
+    constructor(extension) {
+        this.button = new PanelMenu.Button(0.0, 'Clever Weather');
+        this.menu = this.button.menu;
         const box = new St.BoxLayout({style_class: 'panel-status-menu-box'});
         this._icon = new St.Icon({icon_name: 'weather-overcast-symbolic', style_class: 'system-status-icon'});
         this._temp = label('…', 'ninozaur-weather-panel-label');
         box.add_child(this._icon);
         box.add_child(this._temp);
-        this.add_child(box);
+        this.button.add_child(box);
 
         // Header: big icon, place, condition and temperature.
         // Header and forecast are plain widgets, not menu items: a menu item
@@ -84,7 +85,7 @@ class Indicator extends PanelMenu.Button {
         this.menu.connectObject('open-state-changed', (_menu, open) => {
             if (open)
                 this._syncStatus();
-        }, this);
+        }, this.button);
     }
 
     _syncStatus() {
@@ -154,7 +155,13 @@ class Indicator extends PanelMenu.Button {
             this._now.text = _('No weather data');
         }
     }
-});
+
+    destroy() {
+        this.button.destroy();
+        this.button = null;
+        this.menu = null;
+    }
+}
 
 export default class WeatherExtension extends Extension {
     enable() {
@@ -162,7 +169,7 @@ export default class WeatherExtension extends Extension {
         this._session = newSession();
         this._indicator = new Indicator(this);
         this._hasData = false;
-        Main.panel.addToStatusArea(this.uuid, this._indicator);
+        Main.panel.addToStatusArea(this.uuid, this._indicator.button);
         // A language chosen in the settings: its translations load, then the menu is built again.
         if (this._settings.get_string('language'))
             this._useLanguage();
@@ -215,7 +222,7 @@ export default class WeatherExtension extends Extension {
             return;
         this._indicator.destroy();
         this._indicator = new Indicator(this);
-        Main.panel.addToStatusArea(this.uuid, this._indicator);
+        Main.panel.addToStatusArea(this.uuid, this._indicator.button);
         this._hasData = false;
         this.poll();
     }
