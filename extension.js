@@ -19,9 +19,6 @@ const POLL_SECONDS = 15 * 60;
 const RETRY_SECONDS = 2 * 60;
 const STALE_MS = 2 * 60 * 60 * 1000; // show "Updated at" only when data is older
 const SETTINGS_DELAY_MS = 300; // choosing a place changes four keys: fetch once
-// GObject type names cannot be registered twice in one shell session, so a
-// suffix unique to this load lets the extension be reloaded without logging out.
-const TYPE_SUFFIX = GLib.uuid_string_random().replaceAll('-', '').slice(0, 8);
 
 // Lighter text, as opacity (0–255) so it suits both light and dark menus.
 const DIM = {
@@ -36,10 +33,10 @@ function label(text, styleClass, props = {}) {
     return new St.Label({text, style_class: styleClass, y_align: Clutter.ActorAlign.CENTER, opacity, ...props});
 }
 
-const Indicator = GObject.registerClass({GTypeName: `NinozaurWeatherIndicator_${TYPE_SUFFIX}`},
+const Indicator = GObject.registerClass({GTypeName: 'NinozaurWeatherIndicator'},
 class Indicator extends PanelMenu.Button {
     _init(extension) {
-        super._init(0.0, 'Weather');
+        super._init(0.0, 'Clever Weather');
         const box = new St.BoxLayout({style_class: 'panel-status-menu-box'});
         this._icon = new St.Icon({icon_name: 'weather-overcast-symbolic', style_class: 'system-status-icon'});
         this._temp = label('…', 'ninozaur-weather-panel-label');
@@ -83,10 +80,10 @@ class Indicator extends PanelMenu.Button {
         this.menu.box.add_child(this._status);
         this._fetchedAt = null;
         this._error = null;
-        this.menu.connect('open-state-changed', (_menu, open) => {
+        this.menu.connectObject('open-state-changed', (_menu, open) => {
             if (open)
                 this._syncStatus();
-        });
+        }, this);
     }
 
     _syncStatus() {

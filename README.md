@@ -1,6 +1,6 @@
-# Weather for GNOME Shell
+# Clever Weather for GNOME Shell
 
-A GNOME Shell extension (GNOME 48–50) that shows the current temperature in the top bar. Its menu has
+A GNOME Shell extension (GNOME 50) that shows the current temperature in the top bar. Its menu has
 the current weather and a forecast of up to 14 days: day and night temperature, and wind.
 
 - Weather from [Open-Meteo](https://open-meteo.com/): free, no API key, no account. Weather data by
