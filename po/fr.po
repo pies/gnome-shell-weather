@@ -64,6 +64,12 @@ msgstr "Aucun lieu trouvé"
 msgid "Search failed: %s"
 msgstr "Échec de la recherche : %s"
 
+msgid "Language"
+msgstr "Langue"
+
+msgid "System default"
+msgstr "Langue du système"
+
 msgid "Weather data by %s (CC BY 4.0)"
 msgstr "Données météo : %s (CC BY 4.0)"
 
@@ -156,3 +162,24 @@ msgstr "Aujourd’hui"
 
 msgid "Tomorrow"
 msgstr "Demain"
+
+msgid "Monday"
+msgstr "Lundi"
+
+msgid "Tuesday"
+msgstr "Mardi"
+
+msgid "Wednesday"
+msgstr "Mercredi"
+
+msgid "Thursday"
+msgstr "Jeudi"
+
+msgid "Friday"
+msgstr "Vendredi"
+
+msgid "Saturday"
+msgstr "Samedi"
+
+msgid "Sunday"
+msgstr "Dimanche"

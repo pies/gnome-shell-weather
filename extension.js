@@ -13,7 +13,8 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 
-import {_, newSession, fetchForecast, describe, formatTemperature, describeWind, dayName} from './weather.js';
+import {_, useLanguage} from './i18n.js';
+import {newSession, fetchForecast, describe, formatTemperature, describeWind, dayName, weekday} from './weather.js';
 
 const POLL_SECONDS = 15 * 60;
 const RETRY_SECONDS = 2 * 60;
@@ -94,7 +95,8 @@ class Indicator extends PanelMenu.Button {
             const t = GLib.DateTime.new_from_unix_local(Math.round(this._fetchedAt / 1000));
             const today = GLib.DateTime.new_now_local();
             const sameDay = t.get_year() === today.get_year() && t.get_day_of_year() === today.get_day_of_year();
-            text = _('Updated at %s').replace('%s', t.format(sameDay ? '%H:%M' : '%a %H:%M'));
+            const time = t.format('%H:%M');
+            text = _('Updated at %s').replace('%s', sameDay ? time : `${weekday(t)} ${time}`);
         }
         this._status.text = text;
         this._status.visible = Boolean(text);
@@ -161,7 +163,14 @@ export default class WeatherExtension extends Extension {
         this._indicator = new Indicator(this);
         this._hasData = false;
         Main.panel.addToStatusArea(this.uuid, this._indicator);
-        this._settingsId = this._settings.connect('changed', () => {
+        // A language chosen in the settings: its translations load, then the menu is built again.
+        if (this._settings.get_string('language'))
+            this._useLanguage();
+        this._settingsId = this._settings.connect('changed', (_s, key) => {
+            if (key === 'language') {
+                this._useLanguage();
+                return;
+            }
             if (this._settingsTimer)
                 GLib.source_remove(this._settingsTimer);
             this._settingsTimer = GLib.timeout_add(GLib.PRIORITY_DEFAULT, SETTINGS_DELAY_MS, () => {
@@ -197,6 +206,18 @@ export default class WeatherExtension extends Extension {
         this._session = null;
         this._indicator.destroy();
         this._indicator = null;
+    }
+
+    async _useLanguage() {
+        await useLanguage(this.path, this._settings.get_string('language'));
+        // Disabled meanwhile.
+        if (!this._indicator)
+            return;
+        this._indicator.destroy();
+        this._indicator = new Indicator(this);
+        Main.panel.addToStatusArea(this.uuid, this._indicator);
+        this._hasData = false;
+        this.poll();
     }
 
     _schedule(seconds) {

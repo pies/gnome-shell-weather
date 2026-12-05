@@ -64,6 +64,12 @@ msgstr "未找到地点"
 msgid "Search failed: %s"
 msgstr "搜索失败：%s"
 
+msgid "Language"
+msgstr "语言"
+
+msgid "System default"
+msgstr "系统默认"
+
 msgid "Weather data by %s (CC BY 4.0)"
 msgstr "天气数据来自 %s（CC BY 4.0）"
 
@@ -156,3 +162,24 @@ msgstr "今天"
 
 msgid "Tomorrow"
 msgstr "明天"
+
+msgid "Monday"
+msgstr "星期一"
+
+msgid "Tuesday"
+msgstr "星期二"
+
+msgid "Wednesday"
+msgstr "星期三"
+
+msgid "Thursday"
+msgstr "星期四"
+
+msgid "Friday"
+msgstr "星期五"
+
+msgid "Saturday"
+msgstr "星期六"
+
+msgid "Sunday"
+msgstr "星期日"

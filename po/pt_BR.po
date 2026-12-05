@@ -64,6 +64,12 @@ msgstr "Nenhum local encontrado"
 msgid "Search failed: %s"
 msgstr "Falha na pesquisa: %s"
 
+msgid "Language"
+msgstr "Idioma"
+
+msgid "System default"
+msgstr "Padrão do sistema"
+
 msgid "Weather data by %s (CC BY 4.0)"
 msgstr "Dados do tempo por %s (CC BY 4.0)"
 
@@ -156,3 +162,24 @@ msgstr "Hoje"
 
 msgid "Tomorrow"
 msgstr "Amanhã"
+
+msgid "Monday"
+msgstr "Segunda-feira"
+
+msgid "Tuesday"
+msgstr "Terça-feira"
+
+msgid "Wednesday"
+msgstr "Quarta-feira"
+
+msgid "Thursday"
+msgstr "Quinta-feira"
+
+msgid "Friday"
+msgstr "Sexta-feira"
+
+msgid "Saturday"
+msgstr "Sábado"
+
+msgid "Sunday"
+msgstr "Domingo"

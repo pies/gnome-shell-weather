@@ -64,6 +64,12 @@ msgstr "場所が見つかりません"
 msgid "Search failed: %s"
 msgstr "検索に失敗しました: %s"
 
+msgid "Language"
+msgstr "言語"
+
+msgid "System default"
+msgstr "システムの既定"
+
 msgid "Weather data by %s (CC BY 4.0)"
 msgstr "天気データ: %s (CC BY 4.0)"
 
@@ -156,3 +162,24 @@ msgstr "今日"
 
 msgid "Tomorrow"
 msgstr "明日"
+
+msgid "Monday"
+msgstr "月曜日"
+
+msgid "Tuesday"
+msgstr "火曜日"
+
+msgid "Wednesday"
+msgstr "水曜日"
+
+msgid "Thursday"
+msgstr "木曜日"
+
+msgid "Friday"
+msgstr "金曜日"
+
+msgid "Saturday"
+msgstr "土曜日"
+
+msgid "Sunday"
+msgstr "日曜日"

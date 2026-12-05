@@ -64,6 +64,12 @@ msgstr "Місць не знайдено"
 msgid "Search failed: %s"
 msgstr "Помилка пошуку: %s"
 
+msgid "Language"
+msgstr "Мова"
+
+msgid "System default"
+msgstr "Як у системі"
+
 msgid "Weather data by %s (CC BY 4.0)"
 msgstr "Дані про погоду: %s (CC BY 4.0)"
 
@@ -156,3 +162,24 @@ msgstr "Сьогодні"
 
 msgid "Tomorrow"
 msgstr "Завтра"
+
+msgid "Monday"
+msgstr "Понеділок"
+
+msgid "Tuesday"
+msgstr "Вівторок"
+
+msgid "Wednesday"
+msgstr "Середа"
+
+msgid "Thursday"
+msgstr "Четвер"
+
+msgid "Friday"
+msgstr "П’ятниця"
+
+msgid "Saturday"
+msgstr "Субота"
+
+msgid "Sunday"
+msgstr "Неділя"

@@ -9,19 +9,33 @@ import Gtk from 'gi://Gtk';
 
 import {ExtensionPreferences} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
-import {_, newSession, searchPlaces} from './weather.js';
+import {_, LANGUAGES, useLanguage} from './i18n.js';
+import {newSession, searchPlaces} from './weather.js';
 
 const SEARCH_DELAY_MS = 400;
 
 export default class WeatherPreferences extends ExtensionPreferences {
     fillPreferencesWindow(window) {
+        const page = new Adw.PreferencesPage();
+        window.add(page);
+        this._fillPage(window, page).catch(logError);
+    }
+
+    // The page's groups, in the language from the settings. A language change builds them again.
+    async _fillPage(window, page, oldGroups = []) {
         const settings = this.getSettings();
+        await useLanguage(this.path, settings.get_string('language'));
+        // The old groups go only now, so the page isn't empty while the language loads.
+        oldGroups.forEach(g => page.remove(g));
+        const groups = [];
+        const addGroup = group => {
+            groups.push(group);
+            page.add(group);
+        };
         const session = newSession();
         let cancellable = null;
         let timer = 0;
 
-        const page = new Adw.PreferencesPage();
-        window.add(page);
 
         // Current location and number of days.
         const current = new Adw.PreferencesGroup({title: _('Location')});
@@ -47,7 +61,7 @@ export default class WeatherPreferences extends ExtensionPreferences {
         unitsRow.connect('notify::selected', () =>
             settings.set_string('units', unitsRow.selected === 1 ? 'imperial' : 'metric'));
         current.add(unitsRow);
-        page.add(current);
+        addGroup(current);
 
         // Search.
         const search = new Adw.PreferencesGroup({title: _('Change location')});
@@ -59,7 +73,7 @@ export default class WeatherPreferences extends ExtensionPreferences {
         search.add(results);
         const status = new Gtk.Label({css_classes: ['dim-label'], margin_top: 12, visible: false});
         search.add(status);
-        page.add(search);
+        addGroup(search);
 
         const setStatus = text => {
             status.label = text;
@@ -111,6 +125,25 @@ export default class WeatherPreferences extends ExtensionPreferences {
             });
         });
 
+        // The language: the desktop's, or one of the translations. A change builds this page again in it.
+        const language = new Adw.PreferencesGroup();
+        const codes = ['', ...LANGUAGES.map(([code]) => code)];
+        const languageRow = new Adw.ComboRow({
+            title: _('Language'),
+            model: Gtk.StringList.new([_('System default'), ...LANGUAGES.map(([, name]) => name)]),
+        });
+        languageRow.selected = Math.max(0, codes.indexOf(settings.get_string('language')));
+        languageRow.connect('notify::selected', () => {
+            settings.set_string('language', codes[languageRow.selected]);
+            GLib.idle_add(GLib.PRIORITY_DEFAULT, () => {
+                // All of it drawn again after: a partial redraw can leave traces of the longer old texts.
+                this._fillPage(window, page, groups).then(() => window.queue_draw()).catch(logError);
+                return GLib.SOURCE_REMOVE;
+            });
+        });
+        language.add(languageRow);
+        addGroup(language);
+
         // Open-Meteo's terms ask for this credit.
         const credit = new Adw.PreferencesGroup();
         credit.add(new Gtk.Label({
@@ -118,7 +151,7 @@ export default class WeatherPreferences extends ExtensionPreferences {
             use_markup: true,
             css_classes: ['dim-label'],
         }));
-        page.add(credit);
+        addGroup(credit);
 
         window.connect('close-request', () => {
             if (timer)

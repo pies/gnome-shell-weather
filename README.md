@@ -10,7 +10,7 @@ the current weather and a forecast of up to 14 days: day and night temperature, 
 - Weather from [Open-Meteo](https://open-meteo.com/): free, no API key, no account. Weather data by
   [Open-Meteo.com](https://open-meteo.com/), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - °C and km/h, or °F and mph (in the settings).
-- In English, Polish, Ukrainian, German, French, Spanish, Brazilian Portuguese, Italian, Simplified Chinese and Japanese, following the desktop's language; place names too.
+- In English, Polish, Ukrainian, German, French, Spanish, Brazilian Portuguese, Italian, Simplified Chinese and Japanese, following the desktop's language, or the one chosen in the settings; place names too.
 - One location, found by name in the settings (Open-Meteo's place search). The default is Sopot.
 - Settings open from the menu's settings button or with `gnome-extensions prefs weather@ninozaur.com`.
 

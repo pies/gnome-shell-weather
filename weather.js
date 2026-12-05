@@ -5,13 +5,7 @@
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import Soup from 'gi://Soup?version=3.0';
-import Gettext from 'gettext';
-
-// Translations (po/), for this file, extension.js and prefs.js. GNOME Shell binds the domain from
-// metadata.json; without that (plain gjs) the English text is used.
-export const {gettext: _} = Gettext.domain('ninozaur-weather');
-// Marks text for translation where it is defined; _() translates it where it is shown.
-const N_ = s => s;
+import {_, N_, languageCode} from './i18n.js';
 
 Gio._promisify(Soup.Session.prototype, 'send_and_read_async');
 
@@ -67,15 +61,9 @@ export function parseForecast(json) {
     };
 }
 
-// The desktop's language as two letters ("pl" from "pl_PL.UTF-8"), for place names; English if none.
-function placeLanguage() {
-    const lang = GLib.get_language_names().find(l => /^[a-z]{2}([_.@]|$)/.test(l));
-    return lang ? lang.slice(0, 2) : 'en';
-}
-
 // Place search for the preferences window.
 export async function searchPlaces(session, name, cancellable) {
-    const json = await getJson(session, GEOCODING_URL, {name, count: 10, language: placeLanguage()}, cancellable);
+    const json = await getJson(session, GEOCODING_URL, {name, count: 10, language: languageCode()}, cancellable);
     return (json.results ?? []).map(r => ({
         name: r.name,
         detail: [r.admin3, r.admin1, r.country].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i).join(', '),
@@ -143,7 +131,13 @@ export function dayName(days, index) {
     if (days[index - 1]?.isToday)
         return _('Tomorrow');
     const [y, m, d] = day.date.split('-').map(Number);
-    // In the desktop's language; capitalized, as some languages write day names in lower case.
-    const name = GLib.DateTime.new_local(y, m, d, 12, 0, 0).format('%A');
-    return name.charAt(0).toLocaleUpperCase() + name.slice(1);
+    return weekday(GLib.DateTime.new_local(y, m, d, 12, 0, 0));
+}
+
+// Translated here rather than taken from the system, so they follow a language chosen in the settings.
+const WEEKDAYS = [N_('Monday'), N_('Tuesday'), N_('Wednesday'), N_('Thursday'), N_('Friday'), N_('Saturday'),
+    N_('Sunday')];
+
+export function weekday(dateTime) {
+    return _(WEEKDAYS[dateTime.get_day_of_week() - 1]);
 }
