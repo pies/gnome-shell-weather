@@ -38,6 +38,14 @@ export default class WeatherPreferences extends ExtensionPreferences {
         });
         settings.bind('days', daysRow, 'value', Gio.SettingsBindFlags.DEFAULT);
         current.add(daysRow);
+        const unitsRow = new Adw.ComboRow({
+            title: 'Units',
+            model: Gtk.StringList.new(['°C, km/h', '°F, mph']),
+            selected: settings.get_string('units') === 'imperial' ? 1 : 0,
+        });
+        unitsRow.connect('notify::selected', () =>
+            settings.set_string('units', unitsRow.selected === 1 ? 'imperial' : 'metric'));
+        current.add(unitsRow);
         page.add(current);
 
         // Search.
@@ -101,6 +109,15 @@ export default class WeatherPreferences extends ExtensionPreferences {
                 return GLib.SOURCE_REMOVE;
             });
         });
+
+        // Open-Meteo's terms ask for this credit.
+        const credit = new Adw.PreferencesGroup();
+        credit.add(new Gtk.Label({
+            label: 'Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0)',
+            use_markup: true,
+            css_classes: ['dim-label'],
+        }));
+        page.add(credit);
 
         window.connect('close-request', () => {
             if (timer)

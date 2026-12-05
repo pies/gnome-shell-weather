@@ -17,15 +17,25 @@ import {newSession, fetchForecast, describe, formatTemperature, describeWind, da
 const POLL_SECONDS = 15 * 60;
 const RETRY_SECONDS = 2 * 60;
 const STALE_MS = 2 * 60 * 60 * 1000; // show "Updated at" only when data is older
+const SETTINGS_DELAY_MS = 300; // choosing a place changes four keys: fetch once
 // GObject type names cannot be registered twice in one shell session, so a
 // suffix unique to this load lets the extension be reloaded without logging out.
 const TYPE_SUFFIX = GLib.uuid_string_random().replaceAll('-', '').slice(0, 8);
 
+// Lighter text, as opacity (0–255) so it suits both light and dark menus.
+const DIM = {
+    'ninozaur-weather-place': 180,
+    'ninozaur-weather-summary': 205,
+    'ninozaur-weather-heading': 140,
+    'ninozaur-weather-dim': 155,
+};
+
 function label(text, styleClass, props = {}) {
-    return new St.Label({text, style_class: styleClass, y_align: Clutter.ActorAlign.CENTER, ...props});
+    const opacity = Math.min(255, ...styleClass.split(' ').map(c => DIM[c] ?? 255));
+    return new St.Label({text, style_class: styleClass, y_align: Clutter.ActorAlign.CENTER, opacity, ...props});
 }
 
-const Indicator = GObject.registerClass({GTypeName: `PiesWeatherIndicator_${TYPE_SUFFIX}`},
+const Indicator = GObject.registerClass({GTypeName: `NinozaurWeatherIndicator_${TYPE_SUFFIX}`},
 class Indicator extends PanelMenu.Button {
     _init(extension) {
         super._init(0.0, 'Weather');
@@ -96,7 +106,7 @@ class Indicator extends PanelMenu.Button {
         this._place.text = name;
     }
 
-    showForecast(forecast, fetchedAt) {
+    showForecast(forecast, fetchedAt, imperial) {
         const now = describe(forecast.current.code, forecast.current.isDay);
         const temp = formatTemperature(forecast.current.temperature);
         this._icon.icon_name = now.icon;
@@ -119,7 +129,7 @@ class Indicator extends PanelMenu.Button {
                 icon,
                 label(formatTemperature(day.max), 'ninozaur-weather-temp ninozaur-weather-max'),
                 label(formatTemperature(day.min), 'ninozaur-weather-temp ninozaur-weather-dim'),
-                label(describeWind(day.wind), 'ninozaur-weather-summary'));
+                label(describeWind(day.wind, imperial), 'ninozaur-weather-summary'));
             row.accessible_name = `${dayName(forecast.days, i)}: ${d.text}`;
             this._days.add_child(row);
         });
@@ -154,8 +164,20 @@ export default class WeatherExtension extends Extension {
         this._hasData = false;
         Main.panel.addToStatusArea(this.uuid, this._indicator);
         this._settingsId = this._settings.connect('changed', () => {
-            this._hasData = false;
-            this.poll();
+            if (this._settingsTimer)
+                GLib.source_remove(this._settingsTimer);
+            this._settingsTimer = GLib.timeout_add(GLib.PRIORITY_DEFAULT, SETTINGS_DELAY_MS, () => {
+                this._settingsTimer = 0;
+                this._hasData = false;
+                this.poll();
+                return GLib.SOURCE_REMOVE;
+            });
+        });
+        // After a failed fetch, try again as soon as the network comes back.
+        this._network = Gio.NetworkMonitor.get_default();
+        this._networkId = this._network.connect('network-changed', (_m, available) => {
+            if (available && this._failed)
+                this.poll();
         });
         this.poll();
     }
@@ -163,6 +185,11 @@ export default class WeatherExtension extends Extension {
     disable() {
         this._settings.disconnect(this._settingsId);
         this._settings = null;
+        if (this._settingsTimer)
+            GLib.source_remove(this._settingsTimer);
+        this._settingsTimer = 0;
+        this._network.disconnect(this._networkId);
+        this._network = null;
         this._pollCancellable?.cancel();
         this._pollCancellable = null;
         if (this._timer)
@@ -190,16 +217,19 @@ export default class WeatherExtension extends Extension {
         const cancellable = this._pollCancellable = new Gio.Cancellable();
         const s = this._settings;
         this._indicator.setPlace(s.get_string('location-name'));
+        const imperial = s.get_string('units') === 'imperial';
         let next = POLL_SECONDS;
         try {
             const forecast = await fetchForecast(this._session,
-                s.get_double('latitude'), s.get_double('longitude'), s.get_int('days'), cancellable);
-            this._indicator?.showForecast(forecast, Date.now());
+                s.get_double('latitude'), s.get_double('longitude'), s.get_int('days'), imperial, cancellable);
+            this._indicator?.showForecast(forecast, Date.now(), imperial);
             this._hasData = true;
+            this._failed = false;
         } catch (e) {
             if (cancellable.is_cancelled())
                 return;
             this._indicator?.showError(`Cannot get weather: ${e.message ?? e}`, this._hasData);
+            this._failed = true;
             next = RETRY_SECONDS;
         }
         if (this._indicator)

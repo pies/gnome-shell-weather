@@ -26,7 +26,8 @@ export async function getJson(session, url, params, cancellable) {
     return JSON.parse(new TextDecoder().decode(bytes.get_data()));
 }
 
-export async function fetchForecast(session, latitude, longitude, days, cancellable) {
+// imperial: °F and wind in mph; otherwise °C and km/h.
+export async function fetchForecast(session, latitude, longitude, days, imperial, cancellable) {
     const json = await getJson(session, FORECAST_URL, {
         latitude,
         longitude,
@@ -34,6 +35,8 @@ export async function fetchForecast(session, latitude, longitude, days, cancella
         daily: 'weather_code,temperature_2m_max,temperature_2m_min,wind_speed_10m_max',
         timezone: 'auto',
         forecast_days: days,
+        temperature_unit: imperial ? 'fahrenheit' : 'celsius',
+        wind_speed_unit: imperial ? 'mph' : 'kmh',
     }, cancellable);
     return parseForecast(json);
 }
@@ -51,7 +54,7 @@ export function parseForecast(json) {
             code: d.weather_code[i],
             max: d.temperature_2m_max[i],
             min: d.temperature_2m_min[i],
-            wind: d.wind_speed_10m_max[i], // km/h, the day's highest
+            wind: d.wind_speed_10m_max[i], // the day's highest, km/h or mph
         })),
     };
 }
@@ -114,8 +117,9 @@ const WIND = [
     [Infinity, 'Storm'],
 ];
 
-export function describeWind(speed) {
-    return WIND.find(([below]) => speed < below)[1];
+export function describeWind(speed, imperial = false) {
+    const kmh = imperial ? speed * 1.609344 : speed;
+    return WIND.find(([below]) => kmh < below)[1];
 }
 
 export function dayName(days, index) {

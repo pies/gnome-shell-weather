@@ -20,5 +20,13 @@
       <default>5</default>
       <summary>Number of forecast days, today included</summary>
     </key>
+    <key name="units" type="s">
+      <choices>
+        <choice value="metric"/>
+        <choice value="imperial"/>
+      </choices>
+      <default>'metric'</default>
+      <summary>metric: °C and km/h; imperial: °F and mph</summary>
+    </key>
   </schema>
 </schemalist>

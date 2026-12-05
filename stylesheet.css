@@ -5,7 +5,6 @@
 
 .ninozaur-weather-place {
     font-size: 90%;
-    color: rgba(255, 255, 255, 0.7);
 }
 
 .ninozaur-weather-now {
@@ -43,16 +42,13 @@
 .ninozaur-weather-summary {
     min-width: 56px;
     padding-left: 6px;
-    color: rgba(255, 255, 255, 0.8);
 }
 
 .ninozaur-weather-heading {
     font-size: 80%;
-    color: rgba(255, 255, 255, 0.55);
 }
 
 .ninozaur-weather-dim {
-    color: rgba(255, 255, 255, 0.6);
 }
 
 .ninozaur-weather-settings {
@@ -62,9 +58,7 @@
     min-height: 0;
 }
 
-/* Orange, like GNOME's warning colour. */
 .ninozaur-weather-status {
-    color: #ffa348;
     padding: 6px 16px 4px 16px;
     font-size: 90%;
 }

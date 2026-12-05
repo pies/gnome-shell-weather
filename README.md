@@ -3,7 +3,10 @@
 A GNOME Shell extension (GNOME 48–50) that shows the current temperature in the top bar. Its menu has
 the current weather and a forecast of up to 14 days: day and night temperature, and wind.
 
-- Weather from [Open-Meteo](https://open-meteo.com/): free, no API key, no account.
+- Weather from [Open-Meteo](https://open-meteo.com/): free, no API key, no account. Weather data by
+  [Open-Meteo.com](https://open-meteo.com/), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- °C and km/h, or °F and mph (in the settings).
+- English only.
 - One location, found by name in the settings (Open-Meteo's place search). The default is Sopot.
 - Settings open from the menu's settings button or with `gnome-extensions prefs weather@ninozaur.com`.
 
@@ -13,6 +16,7 @@ the current weather and a forecast of up to 14 days: day and night temperature, 
 git clone https://github.com/pies/gnome-shell-weather
 cd gnome-shell-weather
 glib-compile-schemas schemas
+mkdir -p ~/.local/share/gnome-shell/extensions
 ln -s "$PWD" ~/.local/share/gnome-shell/extensions/weather@ninozaur.com
 ```
 
