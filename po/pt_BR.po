@@ -1,0 +1,158 @@
+# Brazilian Portuguese translation of Clever Weather.
+# SPDX-License-Identifier: MIT
+msgid ""
+msgstr ""
+"Project-Id-Version: Clever Weather\n"
+"Report-Msgid-Bugs-To: https://ninozaur.com\n"
+"PO-Revision-Date: 2026-12-05 00:00+0100\n"
+"Last-Translator: Ninozaur <https://ninozaur.com>\n"
+"Language-Team: Brazilian Portuguese\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Loading…"
+msgstr "Carregando…"
+
+msgid "Weather settings"
+msgstr "Configurações do tempo"
+
+msgid "Updated at %s"
+msgstr "Atualizado: %s"
+
+msgid "Day"
+msgstr "Dia"
+
+msgid "Night"
+msgstr "Noite"
+
+msgid "Wind"
+msgstr "Vento"
+
+msgid "No weather data"
+msgstr "Sem dados do tempo"
+
+msgid "Cannot get weather: %s"
+msgstr "Não foi possível obter o tempo: %s"
+
+msgid "Location"
+msgstr "Local"
+
+msgid "Forecast days"
+msgstr "Dias de previsão"
+
+msgid "Today included"
+msgstr "Incluindo hoje"
+
+msgid "Units"
+msgstr "Unidades"
+
+msgid "Change location"
+msgstr "Mudar local"
+
+msgid "Search for a town or city"
+msgstr "Pesquisar uma cidade"
+
+msgid "Searching…"
+msgstr "Pesquisando…"
+
+msgid "No places found"
+msgstr "Nenhum local encontrado"
+
+msgid "Search failed: %s"
+msgstr "Falha na pesquisa: %s"
+
+msgid "Weather data by %s (CC BY 4.0)"
+msgstr "Dados do tempo por %s (CC BY 4.0)"
+
+msgid "Open-Meteo returned HTTP %s"
+msgstr "O Open-Meteo retornou HTTP %s"
+
+msgid "Clear sky"
+msgstr "Céu limpo"
+
+msgid "Mainly clear"
+msgstr "Predominantemente limpo"
+
+msgid "Partly cloudy"
+msgstr "Parcialmente nublado"
+
+msgid "Overcast"
+msgstr "Nublado"
+
+msgid "Fog"
+msgstr "Nevoeiro"
+
+msgid "Drizzle"
+msgstr "Garoa"
+
+msgid "Freezing drizzle"
+msgstr "Garoa congelante"
+
+msgid "Light rain"
+msgstr "Chuva fraca"
+
+msgid "Rain"
+msgstr "Chuva"
+
+msgid "Heavy rain"
+msgstr "Chuva forte"
+
+msgid "Freezing rain"
+msgstr "Chuva congelante"
+
+msgid "Light snow"
+msgstr "Neve fraca"
+
+msgid "Snow"
+msgstr "Neve"
+
+msgid "Heavy snow"
+msgstr "Neve forte"
+
+msgid "Snow grains"
+msgstr "Grãos de neve"
+
+msgid "Rain showers"
+msgstr "Pancadas de chuva"
+
+msgid "Snow showers"
+msgstr "Pancadas de neve"
+
+msgid "Thunderstorm"
+msgstr "Trovoada"
+
+msgid "Thunderstorm with hail"
+msgstr "Trovoada com granizo"
+
+msgid "Unknown"
+msgstr "Desconhecido"
+
+msgid "Calm"
+msgstr "Calmo"
+
+msgid "Light"
+msgstr "Fraco"
+
+msgid "Breezy"
+msgstr "Moderado"
+
+msgid "Windy"
+msgstr "Fresco"
+
+msgid "Strong"
+msgstr "Forte"
+
+msgid "Gale"
+msgstr "Muito forte"
+
+msgid "Storm"
+msgstr "Tempestade"
+
+msgid "Today"
+msgstr "Hoje"
+
+msgid "Tomorrow"
+msgstr "Amanhã"

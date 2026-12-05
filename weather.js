@@ -5,6 +5,13 @@
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import Soup from 'gi://Soup?version=3.0';
+import Gettext from 'gettext';
+
+// Translations (po/), for this file, extension.js and prefs.js. GNOME Shell binds the domain from
+// metadata.json; without that (plain gjs) the English text is used.
+export const {gettext: _} = Gettext.domain('ninozaur-weather');
+// Marks text for translation where it is defined; _() translates it where it is shown.
+const N_ = s => s;
 
 Gio._promisify(Soup.Session.prototype, 'send_and_read_async');
 
@@ -23,7 +30,7 @@ export async function getJson(session, url, params, cancellable) {
     const bytes = await session.send_and_read_async(msg, GLib.PRIORITY_DEFAULT, cancellable);
     const status = msg.get_status();
     if (status !== 200)
-        throw new Error(`Open-Meteo returned HTTP ${status}`);
+        throw new Error(_('Open-Meteo returned HTTP %s').replace('%s', status));
     return JSON.parse(new TextDecoder().decode(bytes.get_data()));
 }
 
@@ -60,9 +67,15 @@ export function parseForecast(json) {
     };
 }
 
+// The desktop's language as two letters ("pl" from "pl_PL.UTF-8"), for place names; English if none.
+function placeLanguage() {
+    const lang = GLib.get_language_names().find(l => /^[a-z]{2}([_.@]|$)/.test(l));
+    return lang ? lang.slice(0, 2) : 'en';
+}
+
 // Place search for the preferences window.
 export async function searchPlaces(session, name, cancellable) {
-    const json = await getJson(session, GEOCODING_URL, {name, count: 10, language: 'en'}, cancellable);
+    const json = await getJson(session, GEOCODING_URL, {name, count: 10, language: placeLanguage()}, cancellable);
     return (json.results ?? []).map(r => ({
         name: r.name,
         detail: [r.admin3, r.admin1, r.country].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i).join(', '),
@@ -73,32 +86,32 @@ export async function searchPlaces(session, name, cancellable) {
 
 // WMO weather codes, as used by Open-Meteo.
 const CODES = [
-    [[0], 'Clear sky', 'clear'],
-    [[1], 'Mainly clear', 'clear'],
-    [[2], 'Partly cloudy', 'few-clouds'],
-    [[3], 'Overcast', 'overcast'],
-    [[45, 48], 'Fog', 'fog'],
-    [[51, 53, 55], 'Drizzle', 'showers-scattered'],
-    [[56, 57], 'Freezing drizzle', 'showers-scattered'],
-    [[61], 'Light rain', 'showers'],
-    [[63], 'Rain', 'showers'],
-    [[65], 'Heavy rain', 'showers'],
-    [[66, 67], 'Freezing rain', 'showers'],
-    [[71], 'Light snow', 'snow'],
-    [[73], 'Snow', 'snow'],
-    [[75], 'Heavy snow', 'snow'],
-    [[77], 'Snow grains', 'snow'],
-    [[80, 81, 82], 'Rain showers', 'showers-scattered'],
-    [[85, 86], 'Snow showers', 'snow'],
-    [[95], 'Thunderstorm', 'storm'],
-    [[96, 99], 'Thunderstorm with hail', 'storm'],
+    [[0], N_('Clear sky'), 'clear'],
+    [[1], N_('Mainly clear'), 'clear'],
+    [[2], N_('Partly cloudy'), 'few-clouds'],
+    [[3], N_('Overcast'), 'overcast'],
+    [[45, 48], N_('Fog'), 'fog'],
+    [[51, 53, 55], N_('Drizzle'), 'showers-scattered'],
+    [[56, 57], N_('Freezing drizzle'), 'showers-scattered'],
+    [[61], N_('Light rain'), 'showers'],
+    [[63], N_('Rain'), 'showers'],
+    [[65], N_('Heavy rain'), 'showers'],
+    [[66, 67], N_('Freezing rain'), 'showers'],
+    [[71], N_('Light snow'), 'snow'],
+    [[73], N_('Snow'), 'snow'],
+    [[75], N_('Heavy snow'), 'snow'],
+    [[77], N_('Snow grains'), 'snow'],
+    [[80, 81, 82], N_('Rain showers'), 'showers-scattered'],
+    [[85, 86], N_('Snow showers'), 'snow'],
+    [[95], N_('Thunderstorm'), 'storm'],
+    [[96, 99], N_('Thunderstorm with hail'), 'storm'],
 ];
 
 export function describe(code, isDay = true) {
     const entry = CODES.find(([codes]) => codes.includes(code));
-    const [, text, icon] = entry ?? [null, 'Unknown', 'overcast'];
+    const [, text, icon] = entry ?? [null, N_('Unknown'), 'overcast'];
     const night = !isDay && (icon === 'clear' || icon === 'few-clouds');
-    return {text, icon: `weather-${icon}${night ? '-night' : ''}-symbolic`};
+    return {text: _(text), icon: `weather-${icon}${night ? '-night' : ''}-symbolic`};
 }
 
 export function formatTemperature(t) {
@@ -109,26 +122,28 @@ export function formatTemperature(t) {
 
 // Wind in words, from the Beaufort scale bands (km/h).
 const WIND = [
-    [2, 'Calm'],
-    [12, 'Light'],
-    [29, 'Breezy'],
-    [39, 'Windy'],
-    [56, 'Strong'], // the old "near gale" band (50–61) is split at 56
-    [89, 'Gale'],
-    [Infinity, 'Storm'],
+    [2, N_('Calm')],
+    [12, N_('Light')],
+    [29, N_('Breezy')],
+    [39, N_('Windy')],
+    [56, N_('Strong')], // the old "near gale" band (50–61) is split at 56
+    [89, N_('Gale')],
+    [Infinity, N_('Storm')],
 ];
 
 export function describeWind(speed, imperial = false) {
     const kmh = imperial ? speed * 1.609344 : speed;
-    return WIND.find(([below]) => kmh < below)[1];
+    return _(WIND.find(([below]) => kmh < below)[1]);
 }
 
 export function dayName(days, index) {
     const day = days[index];
     if (day.isToday)
-        return 'Today';
+        return _('Today');
     if (days[index - 1]?.isToday)
-        return 'Tomorrow';
+        return _('Tomorrow');
     const [y, m, d] = day.date.split('-').map(Number);
-    return GLib.DateTime.new_local(y, m, d, 12, 0, 0).format('%A');
+    // In the desktop's language; capitalized, as some languages write day names in lower case.
+    const name = GLib.DateTime.new_local(y, m, d, 12, 0, 0).format('%A');
+    return name.charAt(0).toLocaleUpperCase() + name.slice(1);
 }

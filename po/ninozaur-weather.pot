@@ -1,0 +1,167 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the Clever Weather package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Clever Weather\n"
+"Report-Msgid-Bugs-To: https://ninozaur.com\n"
+"POT-Creation-Date: 2026-12-05 20:55+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Loading…"
+msgstr ""
+
+msgid "Weather settings"
+msgstr ""
+
+#, javascript-format
+msgid "Updated at %s"
+msgstr ""
+
+msgid "Day"
+msgstr ""
+
+msgid "Night"
+msgstr ""
+
+msgid "Wind"
+msgstr ""
+
+msgid "No weather data"
+msgstr ""
+
+#, javascript-format
+msgid "Cannot get weather: %s"
+msgstr ""
+
+msgid "Location"
+msgstr ""
+
+msgid "Forecast days"
+msgstr ""
+
+msgid "Today included"
+msgstr ""
+
+msgid "Units"
+msgstr ""
+
+msgid "Change location"
+msgstr ""
+
+msgid "Search for a town or city"
+msgstr ""
+
+msgid "Searching…"
+msgstr ""
+
+msgid "No places found"
+msgstr ""
+
+#, javascript-format
+msgid "Search failed: %s"
+msgstr ""
+
+#, javascript-format
+msgid "Weather data by %s (CC BY 4.0)"
+msgstr ""
+
+#, javascript-format
+msgid "Open-Meteo returned HTTP %s"
+msgstr ""
+
+msgid "Clear sky"
+msgstr ""
+
+msgid "Mainly clear"
+msgstr ""
+
+msgid "Partly cloudy"
+msgstr ""
+
+msgid "Overcast"
+msgstr ""
+
+msgid "Fog"
+msgstr ""
+
+msgid "Drizzle"
+msgstr ""
+
+msgid "Freezing drizzle"
+msgstr ""
+
+msgid "Light rain"
+msgstr ""
+
+msgid "Rain"
+msgstr ""
+
+msgid "Heavy rain"
+msgstr ""
+
+msgid "Freezing rain"
+msgstr ""
+
+msgid "Light snow"
+msgstr ""
+
+msgid "Snow"
+msgstr ""
+
+msgid "Heavy snow"
+msgstr ""
+
+msgid "Snow grains"
+msgstr ""
+
+msgid "Rain showers"
+msgstr ""
+
+msgid "Snow showers"
+msgstr ""
+
+msgid "Thunderstorm"
+msgstr ""
+
+msgid "Thunderstorm with hail"
+msgstr ""
+
+msgid "Unknown"
+msgstr ""
+
+msgid "Calm"
+msgstr ""
+
+msgid "Light"
+msgstr ""
+
+msgid "Breezy"
+msgstr ""
+
+msgid "Windy"
+msgstr ""
+
+msgid "Strong"
+msgstr ""
+
+msgid "Gale"
+msgstr ""
+
+msgid "Storm"
+msgstr ""
+
+msgid "Today"
+msgstr ""
+
+msgid "Tomorrow"
+msgstr ""

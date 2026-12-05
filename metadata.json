@@ -5,6 +5,7 @@
   "shell-version": [
     "50"
   ],
+  "gettext-domain": "ninozaur-weather",
   "settings-schema": "org.gnome.shell.extensions.ninozaur-weather",
   "version-name": "1.0",
   "url": "https://ninozaur.com"

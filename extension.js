@@ -13,7 +13,7 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 
-import {newSession, fetchForecast, describe, formatTemperature, describeWind, dayName} from './weather.js';
+import {_, newSession, fetchForecast, describe, formatTemperature, describeWind, dayName} from './weather.js';
 
 const POLL_SECONDS = 15 * 60;
 const RETRY_SECONDS = 2 * 60;
@@ -51,7 +51,7 @@ class Indicator extends PanelMenu.Button {
         this._bigIcon = new St.Icon({icon_name: 'weather-overcast-symbolic', icon_size: 48});
         const text = new St.BoxLayout({orientation: Clutter.Orientation.VERTICAL, y_align: Clutter.ActorAlign.CENTER});
         this._place = label('', 'ninozaur-weather-place');
-        this._now = label('Loading…', 'ninozaur-weather-now');
+        this._now = label(_('Loading…'), 'ninozaur-weather-now');
         text.add_child(this._place);
         text.add_child(this._now);
         headerBox.add_child(this._bigIcon);
@@ -60,7 +60,7 @@ class Indicator extends PanelMenu.Button {
         const settingsButton = new St.Button({
             style_class: 'button ninozaur-weather-settings',
             child: new St.Icon({icon_name: 'emblem-system-symbolic', icon_size: 16}),
-            accessible_name: 'Weather settings',
+            accessible_name: _('Weather settings'),
             can_focus: true,
             y_align: Clutter.ActorAlign.START,
         });
@@ -94,7 +94,7 @@ class Indicator extends PanelMenu.Button {
             const t = GLib.DateTime.new_from_unix_local(Math.round(this._fetchedAt / 1000));
             const today = GLib.DateTime.new_now_local();
             const sameDay = t.get_year() === today.get_year() && t.get_day_of_year() === today.get_day_of_year();
-            text = `Updated at ${t.format(sameDay ? '%H:%M' : '%a %H:%M')}`;
+            text = _('Updated at %s').replace('%s', t.format(sameDay ? '%H:%M' : '%a %H:%M'));
         }
         this._status.text = text;
         this._status.visible = Boolean(text);
@@ -116,9 +116,9 @@ class Indicator extends PanelMenu.Button {
         this._days.add_child(this._row(
             label('', 'ninozaur-weather-day'),
             new St.Widget({style_class: 'ninozaur-weather-icon-slot'}),
-            label('Day', 'ninozaur-weather-temp ninozaur-weather-heading'),
-            label('Night', 'ninozaur-weather-temp ninozaur-weather-heading'),
-            label('Wind', 'ninozaur-weather-summary ninozaur-weather-heading')));
+            label(_('Day'), 'ninozaur-weather-temp ninozaur-weather-heading'),
+            label(_('Night'), 'ninozaur-weather-temp ninozaur-weather-heading'),
+            label(_('Wind'), 'ninozaur-weather-summary ninozaur-weather-heading')));
         forecast.days.forEach((day, i) => {
             const d = describe(day.code);
             const icon = new St.Icon({icon_name: d.icon, icon_size: 24, style_class: 'ninozaur-weather-icon-slot'});
@@ -149,7 +149,7 @@ class Indicator extends PanelMenu.Button {
         this._syncStatus();
         if (!stale) {
             this._temp.text = '⚠';
-            this._now.text = 'No weather data';
+            this._now.text = _('No weather data');
         }
     }
 });
@@ -226,7 +226,7 @@ export default class WeatherExtension extends Extension {
         } catch (e) {
             if (cancellable.is_cancelled())
                 return;
-            this._indicator?.showError(`Cannot get weather: ${e.message ?? e}`, this._hasData);
+            this._indicator?.showError(_('Cannot get weather: %s').replace('%s', e.message ?? e), this._hasData);
             this._failed = true;
             next = RETRY_SECONDS;
         }

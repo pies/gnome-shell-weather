@@ -1,0 +1,158 @@
+# Italian translation of Clever Weather.
+# SPDX-License-Identifier: MIT
+msgid ""
+msgstr ""
+"Project-Id-Version: Clever Weather\n"
+"Report-Msgid-Bugs-To: https://ninozaur.com\n"
+"PO-Revision-Date: 2026-12-05 00:00+0100\n"
+"Last-Translator: Ninozaur <https://ninozaur.com>\n"
+"Language-Team: Italian\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Loading…"
+msgstr "Caricamento…"
+
+msgid "Weather settings"
+msgstr "Impostazioni meteo"
+
+msgid "Updated at %s"
+msgstr "Aggiornato: %s"
+
+msgid "Day"
+msgstr "Giorno"
+
+msgid "Night"
+msgstr "Notte"
+
+msgid "Wind"
+msgstr "Vento"
+
+msgid "No weather data"
+msgstr "Nessun dato meteo"
+
+msgid "Cannot get weather: %s"
+msgstr "Impossibile ottenere il meteo: %s"
+
+msgid "Location"
+msgstr "Località"
+
+msgid "Forecast days"
+msgstr "Giorni di previsione"
+
+msgid "Today included"
+msgstr "Oggi incluso"
+
+msgid "Units"
+msgstr "Unità"
+
+msgid "Change location"
+msgstr "Cambia località"
+
+msgid "Search for a town or city"
+msgstr "Cerca una città o un paese"
+
+msgid "Searching…"
+msgstr "Ricerca…"
+
+msgid "No places found"
+msgstr "Nessuna località trovata"
+
+msgid "Search failed: %s"
+msgstr "Ricerca non riuscita: %s"
+
+msgid "Weather data by %s (CC BY 4.0)"
+msgstr "Dati meteo di %s (CC BY 4.0)"
+
+msgid "Open-Meteo returned HTTP %s"
+msgstr "Open-Meteo ha restituito HTTP %s"
+
+msgid "Clear sky"
+msgstr "Sereno"
+
+msgid "Mainly clear"
+msgstr "Prevalentemente sereno"
+
+msgid "Partly cloudy"
+msgstr "Parzialmente nuvoloso"
+
+msgid "Overcast"
+msgstr "Coperto"
+
+msgid "Fog"
+msgstr "Nebbia"
+
+msgid "Drizzle"
+msgstr "Pioviggine"
+
+msgid "Freezing drizzle"
+msgstr "Pioviggine gelata"
+
+msgid "Light rain"
+msgstr "Pioggia debole"
+
+msgid "Rain"
+msgstr "Pioggia"
+
+msgid "Heavy rain"
+msgstr "Pioggia forte"
+
+msgid "Freezing rain"
+msgstr "Pioggia gelata"
+
+msgid "Light snow"
+msgstr "Neve debole"
+
+msgid "Snow"
+msgstr "Neve"
+
+msgid "Heavy snow"
+msgstr "Neve forte"
+
+msgid "Snow grains"
+msgstr "Neve granulosa"
+
+msgid "Rain showers"
+msgstr "Rovesci di pioggia"
+
+msgid "Snow showers"
+msgstr "Rovesci di neve"
+
+msgid "Thunderstorm"
+msgstr "Temporale"
+
+msgid "Thunderstorm with hail"
+msgstr "Temporale con grandine"
+
+msgid "Unknown"
+msgstr "Sconosciuto"
+
+msgid "Calm"
+msgstr "Calmo"
+
+msgid "Light"
+msgstr "Debole"
+
+msgid "Breezy"
+msgstr "Moderato"
+
+msgid "Windy"
+msgstr "Teso"
+
+msgid "Strong"
+msgstr "Forte"
+
+msgid "Gale"
+msgstr "Burrasca"
+
+msgid "Storm"
+msgstr "Tempesta"
+
+msgid "Today"
+msgstr "Oggi"
+
+msgid "Tomorrow"
+msgstr "Domani"

@@ -1,0 +1,158 @@
+# Ukrainian translation of Clever Weather.
+# SPDX-License-Identifier: MIT
+msgid ""
+msgstr ""
+"Project-Id-Version: Clever Weather\n"
+"Report-Msgid-Bugs-To: https://ninozaur.com\n"
+"PO-Revision-Date: 2026-12-05 00:00+0100\n"
+"Last-Translator: Ninozaur <https://ninozaur.com>\n"
+"Language-Team: Ukrainian\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Loading…"
+msgstr "Завантаження…"
+
+msgid "Weather settings"
+msgstr "Налаштування погоди"
+
+msgid "Updated at %s"
+msgstr "Оновлено: %s"
+
+msgid "Day"
+msgstr "День"
+
+msgid "Night"
+msgstr "Ніч"
+
+msgid "Wind"
+msgstr "Вітер"
+
+msgid "No weather data"
+msgstr "Немає даних про погоду"
+
+msgid "Cannot get weather: %s"
+msgstr "Не вдалося отримати погоду: %s"
+
+msgid "Location"
+msgstr "Місцезнаходження"
+
+msgid "Forecast days"
+msgstr "Днів прогнозу"
+
+msgid "Today included"
+msgstr "Включно з сьогодні"
+
+msgid "Units"
+msgstr "Одиниці"
+
+msgid "Change location"
+msgstr "Змінити місцезнаходження"
+
+msgid "Search for a town or city"
+msgstr "Пошук міста чи селища"
+
+msgid "Searching…"
+msgstr "Пошук…"
+
+msgid "No places found"
+msgstr "Місць не знайдено"
+
+msgid "Search failed: %s"
+msgstr "Помилка пошуку: %s"
+
+msgid "Weather data by %s (CC BY 4.0)"
+msgstr "Дані про погоду: %s (CC BY 4.0)"
+
+msgid "Open-Meteo returned HTTP %s"
+msgstr "Open-Meteo повернув HTTP %s"
+
+msgid "Clear sky"
+msgstr "Ясно"
+
+msgid "Mainly clear"
+msgstr "Переважно ясно"
+
+msgid "Partly cloudy"
+msgstr "Мінлива хмарність"
+
+msgid "Overcast"
+msgstr "Похмуро"
+
+msgid "Fog"
+msgstr "Туман"
+
+msgid "Drizzle"
+msgstr "Мряка"
+
+msgid "Freezing drizzle"
+msgstr "Крижана мряка"
+
+msgid "Light rain"
+msgstr "Невеликий дощ"
+
+msgid "Rain"
+msgstr "Дощ"
+
+msgid "Heavy rain"
+msgstr "Сильний дощ"
+
+msgid "Freezing rain"
+msgstr "Крижаний дощ"
+
+msgid "Light snow"
+msgstr "Невеликий сніг"
+
+msgid "Snow"
+msgstr "Сніг"
+
+msgid "Heavy snow"
+msgstr "Сильний сніг"
+
+msgid "Snow grains"
+msgstr "Снігова крупа"
+
+msgid "Rain showers"
+msgstr "Короткочасний дощ"
+
+msgid "Snow showers"
+msgstr "Короткочасний сніг"
+
+msgid "Thunderstorm"
+msgstr "Гроза"
+
+msgid "Thunderstorm with hail"
+msgstr "Гроза з градом"
+
+msgid "Unknown"
+msgstr "Невідомо"
+
+msgid "Calm"
+msgstr "Штиль"
+
+msgid "Light"
+msgstr "Слабкий"
+
+msgid "Breezy"
+msgstr "Помірний"
+
+msgid "Windy"
+msgstr "Свіжий"
+
+msgid "Strong"
+msgstr "Сильний"
+
+msgid "Gale"
+msgstr "Дуже сильний"
+
+msgid "Storm"
+msgstr "Шторм"
+
+msgid "Today"
+msgstr "Сьогодні"
+
+msgid "Tomorrow"
+msgstr "Завтра"

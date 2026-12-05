@@ -9,7 +9,7 @@ import Gtk from 'gi://Gtk';
 
 import {ExtensionPreferences} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
-import {newSession, searchPlaces} from './weather.js';
+import {_, newSession, searchPlaces} from './weather.js';
 
 const SEARCH_DELAY_MS = 400;
 
@@ -24,7 +24,7 @@ export default class WeatherPreferences extends ExtensionPreferences {
         window.add(page);
 
         // Current location and number of days.
-        const current = new Adw.PreferencesGroup({title: 'Location'});
+        const current = new Adw.PreferencesGroup({title: _('Location')});
         const currentRow = new Adw.ActionRow();
         const showCurrent = () => {
             currentRow.title = settings.get_string('location-name');
@@ -33,14 +33,14 @@ export default class WeatherPreferences extends ExtensionPreferences {
         showCurrent();
         current.add(currentRow);
         const daysRow = new Adw.SpinRow({
-            title: 'Forecast days',
-            subtitle: 'Today included',
+            title: _('Forecast days'),
+            subtitle: _('Today included'),
             adjustment: new Gtk.Adjustment({lower: 1, upper: 14, step_increment: 1}),
         });
         settings.bind('days', daysRow, 'value', Gio.SettingsBindFlags.DEFAULT);
         current.add(daysRow);
         const unitsRow = new Adw.ComboRow({
-            title: 'Units',
+            title: _('Units'),
             model: Gtk.StringList.new(['°C, km/h', '°F, mph']),
             selected: settings.get_string('units') === 'imperial' ? 1 : 0,
         });
@@ -50,8 +50,8 @@ export default class WeatherPreferences extends ExtensionPreferences {
         page.add(current);
 
         // Search.
-        const search = new Adw.PreferencesGroup({title: 'Change location'});
-        const entry = new Gtk.SearchEntry({placeholder_text: 'Search for a town or city', hexpand: true});
+        const search = new Adw.PreferencesGroup({title: _('Change location')});
+        const entry = new Gtk.SearchEntry({placeholder_text: _('Search for a town or city'), hexpand: true});
         search.add(entry);
         const results = new Gtk.ListBox({selection_mode: Gtk.SelectionMode.NONE, css_classes: ['boxed-list']});
         results.set_margin_top(12);
@@ -76,12 +76,12 @@ export default class WeatherPreferences extends ExtensionPreferences {
                 setStatus('');
                 return;
             }
-            setStatus('Searching…');
+            setStatus(_('Searching…'));
             try {
                 const places = await searchPlaces(session, query, mine);
                 if (mine.is_cancelled())
                     return;
-                setStatus(places.length ? '' : 'No places found');
+                setStatus(places.length ? '' : _('No places found'));
                 for (const place of places) {
                     const row = new Adw.ActionRow({title: place.name, subtitle: place.detail, activatable: true});
                     row.connect('activated', () => {
@@ -97,7 +97,7 @@ export default class WeatherPreferences extends ExtensionPreferences {
                 results.visible = places.length > 0;
             } catch (e) {
                 if (!mine.is_cancelled())
-                    setStatus(`Search failed: ${e.message ?? e}`);
+                    setStatus(_('Search failed: %s').replace('%s', e.message ?? e));
             }
         };
 
@@ -114,7 +114,7 @@ export default class WeatherPreferences extends ExtensionPreferences {
         // Open-Meteo's terms ask for this credit.
         const credit = new Adw.PreferencesGroup();
         credit.add(new Gtk.Label({
-            label: 'Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0)',
+            label: _('Weather data by %s (CC BY 4.0)').replace('%s', '<a href="https://open-meteo.com/">Open-Meteo.com</a>'),
             use_markup: true,
             css_classes: ['dim-label'],
         }));
