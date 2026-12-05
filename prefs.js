@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Preferences: search for a place with Open-Meteo geocoding, pick one, and
 // choose how many days of forecast to show.
 

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Open-Meteo requests and parsing. No UI code, so this file can be tested
 // with plain `gjs -m` and shared with prefs.js.
 

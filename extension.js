@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Weather for one location from Open-Meteo: current conditions in the top
 // bar, and a few days of forecast in the menu.
 
