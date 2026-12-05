@@ -1,0 +1,208 @@
+// Weather for one location from Open-Meteo: current conditions in the top
+// bar, and a few days of forecast in the menu.
+
+import GLib from 'gi://GLib';
+import Gio from 'gi://Gio';
+import GObject from 'gi://GObject';
+import St from 'gi://St';
+import Clutter from 'gi://Clutter';
+
+import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
+import * as Main from 'resource:///org/gnome/shell/ui/main.js';
+import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
+import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
+
+import {newSession, fetchForecast, describe, formatTemperature, describeWind, dayName} from './weather.js';
+
+const POLL_SECONDS = 15 * 60;
+const RETRY_SECONDS = 2 * 60;
+const STALE_MS = 2 * 60 * 60 * 1000; // show "Updated at" only when data is older
+// GObject type names cannot be registered twice in one shell session, so a
+// suffix unique to this load lets the extension be reloaded without logging out.
+const TYPE_SUFFIX = GLib.uuid_string_random().replaceAll('-', '').slice(0, 8);
+
+function label(text, styleClass, props = {}) {
+    return new St.Label({text, style_class: styleClass, y_align: Clutter.ActorAlign.CENTER, ...props});
+}
+
+const Indicator = GObject.registerClass({GTypeName: `PiesWeatherIndicator_${TYPE_SUFFIX}`},
+class Indicator extends PanelMenu.Button {
+    _init(extension) {
+        super._init(0.0, 'Weather');
+        const box = new St.BoxLayout({style_class: 'panel-status-menu-box'});
+        this._icon = new St.Icon({icon_name: 'weather-overcast-symbolic', style_class: 'system-status-icon'});
+        this._temp = label('…', 'ninozaur-weather-panel-label');
+        box.add_child(this._icon);
+        box.add_child(this._temp);
+        this.add_child(box);
+
+        // Header: big icon, place, condition and temperature.
+        // Header and forecast are plain widgets, not menu items: a menu item
+        // that cannot be activated is drawn greyed out as disabled.
+        const headerBox = new St.BoxLayout({style_class: 'ninozaur-weather-header', x_expand: true});
+        this._bigIcon = new St.Icon({icon_name: 'weather-overcast-symbolic', icon_size: 48});
+        const text = new St.BoxLayout({orientation: Clutter.Orientation.VERTICAL, y_align: Clutter.ActorAlign.CENTER});
+        this._place = label('', 'ninozaur-weather-place');
+        this._now = label('Loading…', 'ninozaur-weather-now');
+        text.add_child(this._place);
+        text.add_child(this._now);
+        headerBox.add_child(this._bigIcon);
+        headerBox.add_child(text);
+        headerBox.add_child(new St.Widget({x_expand: true}));
+        const settingsButton = new St.Button({
+            style_class: 'button ninozaur-weather-settings',
+            child: new St.Icon({icon_name: 'emblem-system-symbolic', icon_size: 16}),
+            accessible_name: 'Weather settings',
+            can_focus: true,
+            y_align: Clutter.ActorAlign.START,
+        });
+        settingsButton.connect('clicked', () => {
+            this.menu.close();
+            extension.openPreferences();
+        });
+        headerBox.add_child(settingsButton);
+        this.menu.box.add_child(headerBox);
+
+        // Forecast: one row per day.
+        this._days = new St.BoxLayout({orientation: Clutter.Orientation.VERTICAL, style_class: 'ninozaur-weather-days', x_expand: true});
+        this.menu.box.add_child(this._days);
+
+        // Status line: hidden while the data is fresh.
+        this._status = label('', 'ninozaur-weather-status', {visible: false});
+        this.menu.box.add_child(this._status);
+        this._fetchedAt = null;
+        this._error = null;
+        this.menu.connect('open-state-changed', (_menu, open) => {
+            if (open)
+                this._syncStatus();
+        });
+    }
+
+    _syncStatus() {
+        let text = '';
+        if (!this._fetchedAt) {
+            text = this._error ?? '';
+        } else if (Date.now() - this._fetchedAt > STALE_MS) {
+            const t = GLib.DateTime.new_from_unix_local(Math.round(this._fetchedAt / 1000));
+            const today = GLib.DateTime.new_now_local();
+            const sameDay = t.get_year() === today.get_year() && t.get_day_of_year() === today.get_day_of_year();
+            text = `Updated at ${t.format(sameDay ? '%H:%M' : '%a %H:%M')}`;
+        }
+        this._status.text = text;
+        this._status.visible = Boolean(text);
+    }
+
+    setPlace(name) {
+        this._place.text = name;
+    }
+
+    showForecast(forecast, fetchedAt) {
+        const now = describe(forecast.current.code, forecast.current.isDay);
+        const temp = formatTemperature(forecast.current.temperature);
+        this._icon.icon_name = now.icon;
+        this._bigIcon.icon_name = now.icon;
+        this._temp.text = temp;
+        this._now.text = `${now.text}, ${temp}`;
+
+        this._days.destroy_all_children();
+        this._days.add_child(this._row(
+            label('', 'ninozaur-weather-day'),
+            new St.Widget({style_class: 'ninozaur-weather-icon-slot'}),
+            label('Day', 'ninozaur-weather-temp ninozaur-weather-heading'),
+            label('Night', 'ninozaur-weather-temp ninozaur-weather-heading'),
+            label('Wind', 'ninozaur-weather-summary ninozaur-weather-heading')));
+        forecast.days.forEach((day, i) => {
+            const d = describe(day.code);
+            const icon = new St.Icon({icon_name: d.icon, icon_size: 24, style_class: 'ninozaur-weather-icon-slot'});
+            const row = this._row(
+                label(dayName(forecast.days, i), 'ninozaur-weather-day'),
+                icon,
+                label(formatTemperature(day.max), 'ninozaur-weather-temp ninozaur-weather-max'),
+                label(formatTemperature(day.min), 'ninozaur-weather-temp ninozaur-weather-dim'),
+                label(describeWind(day.wind), 'ninozaur-weather-summary'));
+            row.accessible_name = `${dayName(forecast.days, i)}: ${d.text}`;
+            this._days.add_child(row);
+        });
+
+        this._fetchedAt = fetchedAt;
+        this._error = null;
+        this._syncStatus();
+    }
+
+    _row(...children) {
+        const row = new St.BoxLayout({style_class: 'ninozaur-weather-row', x_expand: true});
+        for (const c of children)
+            row.add_child(c);
+        return row;
+    }
+
+    showError(message, stale) {
+        this._error = message;
+        this._syncStatus();
+        if (!stale) {
+            this._temp.text = '⚠';
+            this._now.text = 'No weather data';
+        }
+    }
+});
+
+export default class WeatherExtension extends Extension {
+    enable() {
+        this._settings = this.getSettings();
+        this._session = newSession();
+        this._indicator = new Indicator(this);
+        this._hasData = false;
+        Main.panel.addToStatusArea(this.uuid, this._indicator);
+        this._settingsId = this._settings.connect('changed', () => {
+            this._hasData = false;
+            this.poll();
+        });
+        this.poll();
+    }
+
+    disable() {
+        this._settings.disconnect(this._settingsId);
+        this._settings = null;
+        this._pollCancellable?.cancel();
+        this._pollCancellable = null;
+        if (this._timer)
+            GLib.source_remove(this._timer);
+        this._timer = null;
+        this._session.abort();
+        this._session = null;
+        this._indicator.destroy();
+        this._indicator = null;
+    }
+
+    _schedule(seconds) {
+        if (this._timer)
+            GLib.source_remove(this._timer);
+        this._timer = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, seconds, () => {
+            this._timer = null;
+            this.poll();
+            return GLib.SOURCE_REMOVE;
+        });
+    }
+
+    async poll() {
+        // A newer poll (e.g. after a location change) replaces a running one.
+        this._pollCancellable?.cancel();
+        const cancellable = this._pollCancellable = new Gio.Cancellable();
+        const s = this._settings;
+        this._indicator.setPlace(s.get_string('location-name'));
+        let next = POLL_SECONDS;
+        try {
+            const forecast = await fetchForecast(this._session,
+                s.get_double('latitude'), s.get_double('longitude'), s.get_int('days'), cancellable);
+            this._indicator?.showForecast(forecast, Date.now());
+            this._hasData = true;
+        } catch (e) {
+            if (cancellable.is_cancelled())
+                return;
+            this._indicator?.showError(`Cannot get weather: ${e.message ?? e}`, this._hasData);
+            next = RETRY_SECONDS;
+        }
+        if (this._indicator)
+            this._schedule(next);
+    }
+}

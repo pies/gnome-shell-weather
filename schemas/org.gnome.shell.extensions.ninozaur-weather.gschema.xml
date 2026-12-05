@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.ninozaur-weather" path="/org/gnome/shell/extensions/ninozaur-weather/">
+    <key name="location-name" type="s">
+      <default>'Sopot'</default>
+      <summary>Name of the location shown in the menu</summary>
+    </key>
+    <key name="location-detail" type="s">
+      <default>'Pomerania, Poland'</default>
+      <summary>Region and country of the location</summary>
+    </key>
+    <key name="latitude" type="d">
+      <default>54.4418</default>
+    </key>
+    <key name="longitude" type="d">
+      <default>18.5601</default>
+    </key>
+    <key name="days" type="i">
+      <range min="1" max="14"/>
+      <default>5</default>
+      <summary>Number of forecast days, today included</summary>
+    </key>
+  </schema>
+</schemalist>

@@ -1,0 +1,70 @@
+.ninozaur-weather-header {
+    spacing: 14px;
+    padding: 8px 16px 10px 16px;
+}
+
+.ninozaur-weather-place {
+    font-size: 90%;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.ninozaur-weather-now {
+    font-size: 150%;
+}
+
+.ninozaur-weather-days {
+    spacing: 2px;
+    padding: 0 12px 4px 12px;
+}
+
+.ninozaur-weather-row {
+    spacing: 12px;
+    padding: 3px 4px;
+}
+
+.ninozaur-weather-day {
+    min-width: 96px;
+    font-weight: bold;
+}
+
+.ninozaur-weather-icon-slot {
+    min-width: 24px;
+}
+
+.ninozaur-weather-temp {
+    min-width: 44px;
+    text-align: right;
+}
+
+.ninozaur-weather-max {
+    font-weight: bold;
+}
+
+.ninozaur-weather-summary {
+    min-width: 56px;
+    padding-left: 6px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.ninozaur-weather-heading {
+    font-size: 80%;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.ninozaur-weather-dim {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.ninozaur-weather-settings {
+    padding: 8px;
+    border-radius: 99px;
+    min-width: 0;
+    min-height: 0;
+}
+
+/* Orange, like GNOME's warning colour. */
+.ninozaur-weather-status {
+    color: #ffa348;
+    padding: 6px 16px 4px 16px;
+    font-size: 90%;
+}

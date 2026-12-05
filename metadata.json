@@ -1,0 +1,13 @@
+{
+  "uuid": "weather@ninozaur.com",
+  "name": "Weather",
+  "description": "Current weather in the top bar and a few days of forecast (day and night temperature, wind) for one location, from Open-Meteo.",
+  "shell-version": [
+    "48",
+    "49",
+    "50"
+  ],
+  "settings-schema": "org.gnome.shell.extensions.ninozaur-weather",
+  "version": 1,
+  "url": "https://github.com/pies/gnome-shell-weather"
+}
