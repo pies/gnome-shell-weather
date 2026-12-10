@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- The top-bar icon sits closer to the temperature.
+- The top-bar icon sits closer to the temperature, and the hover highlight has the same space on both sides.
 
 ## 1.1 (2026-12-10)
 

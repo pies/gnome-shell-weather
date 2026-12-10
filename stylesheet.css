@@ -63,10 +63,11 @@
     font-size: 90%;
 }
 
-/* Top bar: icon right next to the temperature. */
+/* Top bar: icon right next to the temperature, and no extra space on its other side either,
+   so the hover highlight is as wide on the left as on the right. */
 #panel .panel-button .system-status-icon.ninozaur-weather-panel-icon {
-    padding-right: 0;
-    margin-right: 0;
+    padding: 0;
+    margin: 0;
 }
 
 .ninozaur-weather-panel-label {
