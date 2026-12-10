@@ -8,5 +8,5 @@
   "gettext-domain": "ninozaur-weather",
   "settings-schema": "org.gnome.shell.extensions.ninozaur-weather",
   "version-name": "1.1",
-  "url": "https://github.com/pies/gnome-shell-weather/blob/main/CHANGELOG.md"
+  "url": "https://github.com/pies/gnome-shell-weather"
 }
