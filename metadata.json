@@ -1,12 +1,12 @@
 {
   "uuid": "weather@ninozaur.com",
   "name": "Clever Weather",
-  "description": "Current weather in the top bar and a few days of forecast (day and night temperature, wind) for one location, from Open-Meteo.\n\nWhat's new: https://github.com/pies/gnome-shell-weather/blob/main/CHANGELOG.md",
+  "description": "Current weather in the top bar and a few days of forecast (day and night temperature, wind) for one location, from Open-Meteo.",
   "shell-version": [
     "50"
   ],
   "gettext-domain": "ninozaur-weather",
   "settings-schema": "org.gnome.shell.extensions.ninozaur-weather",
   "version-name": "1.1",
-  "url": "https://ninozaur.com"
+  "url": "https://github.com/pies/gnome-shell-weather/blob/main/CHANGELOG.md"
 }
