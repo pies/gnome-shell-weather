@@ -40,7 +40,7 @@ class Indicator {
         this.button = new PanelMenu.Button(0.0, 'Clever Weather');
         this.menu = this.button.menu;
         const box = new St.BoxLayout({style_class: 'panel-status-menu-box'});
-        this._icon = new St.Icon({icon_name: 'weather-overcast-symbolic', style_class: 'system-status-icon'});
+        this._icon = new St.Icon({icon_name: 'weather-overcast-symbolic', style_class: 'system-status-icon ninozaur-weather-panel-icon'});
         this._temp = label('…', 'ninozaur-weather-panel-label');
         box.add_child(this._icon);
         box.add_child(this._temp);

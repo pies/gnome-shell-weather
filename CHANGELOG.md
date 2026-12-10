@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The top-bar icon sits closer to the temperature.
+
 ## 1.1 (2026-12-10)
 
 - Translations: Polish, Ukrainian, German, French, Spanish, Brazilian Portuguese, Italian, Chinese and Japanese.
