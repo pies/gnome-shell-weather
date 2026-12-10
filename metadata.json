@@ -1,7 +1,7 @@
 {
   "uuid": "weather@ninozaur.com",
   "name": "Clever Weather",
-  "description": "Current weather in the top bar and a few days of forecast (day and night temperature, wind) for one location, from Open-Meteo.",
+  "description": "Current weather in the top bar and a few days of forecast (day and night temperature, wind) for one location, from Open-Meteo.\n\nWhat's new: https://github.com/pies/gnome-shell-weather/blob/main/CHANGELOG.md",
   "shell-version": [
     "50"
   ],

@@ -39,6 +39,10 @@ for po in po/*.po; do msgmerge -U --backup=none "$po" po/ninozaur-weather.pot; d
 
 A new language is a new `po/<language>.po`; pull requests are welcome.
 
+## Changes
+
+See [CHANGELOG.md](CHANGELOG.md) for what is new in each version.
+
 ## License
 
 MIT, see [LICENSE](LICENSE).
